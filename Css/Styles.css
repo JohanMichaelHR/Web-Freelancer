@@ -1,0 +1,283 @@
+:root{
+    --white: #ffffff;
+    --black: #212121;
+    --primary: #ffc107;
+    --secondary: #0097a7;
+    --grey: #757575;
+    --lightgray: #DFE9F3;
+}
+
+/* global */
+html{
+    font-size: 62.5%;
+    box-sizing: border-box;
+    scroll-snap-type: y mandatory;
+}
+
+/* scroll-snap */
+.services,
+.main-nav,
+.form{
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+}
+
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+body{
+    font-size: 16px;   /*1rem = 10px */
+    font-family: "Krub", sans-serif;
+    background-image: linear-gradient(to top, var(--lightgray), var(--white) 100%);
+}
+
+.container{
+    max-width: 120rem;
+    margin: 0 auto;
+}
+
+.btn {
+
+    background-color: var(--secondary);
+    color: var(--white);
+    padding: 1rem 3rem;
+    margin-top: 3rem;
+    font-size: 2rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    border-radius: .5rem;
+    width: 90%;
+    text-align: center;
+    border: none;
+}
+
+@media (min-width: 768px) {
+    .btn{
+        width: auto;
+    }
+}
+
+.btn:hover{
+    cursor: pointer;
+}
+
+.shadow {
+    box-shadow: 10px 10px 5px 0px rgba(74,63,63,0.75);
+    -webkit-box-shadow: 10px 10px 5px 0px rgba(74,63,63,0.75);
+    -moz-box-shadow: 10px 10px 5px 0px rgba(74,63,63,0.75);
+    background-color: var(--white);
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+/* typography */
+h1{
+    font-size: 3.8rem;
+}
+
+h2{
+    font-size: 2.8rem;
+}
+
+h3{
+    font-size: 1.8rem;
+}
+
+h1, h2, h3{
+     text-align: center;
+}
+
+/* title */
+.title span{
+    font-size: 2rem;
+}
+
+/* utilities */
+.w-sm-100{
+     width: 100%;  /* width 100% to use whenever necessary*/
+}
+@media (min-width: 768px) {
+    .w-sm-100{
+        width: auto;
+    }
+}
+
+.flex{
+    display: flex;
+}
+
+.align-right{
+    justify-content: flex-end;
+}
+
+/*  main navegation-nav */
+.nav-bg{
+   background-color: var(--secondary);
+}
+
+.main-nav {
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 768PX) {
+    .main-nav{
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.main-nav a{
+    display: block;
+    text-align: center;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 700;
+    padding: 1rem;
+}
+
+.main-nav a:hover{
+    background-color: var(--primary);
+    color: var(--black);
+}
+
+/* image-img */
+.freelancer{
+    background-image: url(../Img/Freelancer.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    height: 450px;
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.content-freelancer{
+    position: absolute;
+    background-color: rgb( 0 0 0 / 70% );
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.content-freelancer h2,
+.content-freelancer p{
+    color: var(--white);
+}
+
+/* map icon */
+.location {
+    display: flex;
+    align-items: flex-end;
+}
+
+/* services */
+@media (min-width: 768px) {
+    .services{
+        display: grid ;
+        grid-template-columns: repeat(3, 1fr);
+
+    }
+
+}
+
+.service{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.service h3{
+    color: var(--secondary);
+    font-weight: normal;
+}
+
+.service p{
+    line-height: 2;
+    text-align: center;
+}
+
+.service .icons{
+    height: 15rem;
+    width: 15rem;
+    background-color: var(--primary);
+    border-radius: 50%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+/* form */
+
+.form{
+    background-color: var(--grey);
+    width: min(60rem, 100% ); /*using the most small value */
+    margin: 0 auto;
+    padding: 2rem;
+    border-radius: 1rem;
+}
+
+.form fieldset{
+    border: none;
+}
+
+.form legend{
+    text-align: center;
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    color: var(--primary);
+}
+
+@media (min-width: 768px) {
+    .field-container{
+        display: grid;
+        grid-template-columns: (2, 1fr);
+        grid-template-rows: auto auto 20rem;
+        column-gap: 1rem;
+    }
+    .field:nth-child(3),
+    .field:nth-child(4){
+        grid-column: 1 / 3;
+
+
+    } /* :nth-child is a pseudocode that allows you to choose a specific class if you have it repeated, 
+    (in that case select field email) */
+    
+}
+
+
+.field{
+    margin-bottom: 1rem;
+
+}
+
+.field label{
+    color: var(--white);
+    font-weight: bold;
+    margin-bottom: .5rem;
+    display: block;
+}
+
+.input-s{
+    width: 100%;
+    border: none;
+    padding: 1.5rem;
+    border-radius: .5rem;
+}
+
+.field textarea{
+    height: 20rem;
+}
+
+/* footer */
+.footer{
+    text-align: center;
+}
